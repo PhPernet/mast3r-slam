@@ -6,11 +6,11 @@ from torch.utils.cpp_extension import BuildExtension, CppExtension
 import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-has_cuda = torch.cuda.is_available()
+has_cuda = torch.cuda.is_available() or os.environ.get("FORCE_CUDA", "0") == "1"
 
 include_dirs = [
     os.path.join(ROOT, "mast3r_slam/backend/include"),
-    os.path.join(ROOT, ".pixi/envs/default/include/eigen3"),
+    "/usr/include/eigen3",
 ]
 
 sources = [
